@@ -16,6 +16,7 @@ import {
 
 import { InstallCommand } from "@/components/install-command";
 import { NpmDownloads } from "@/components/npm-downloads";
+import { HomeTerminal } from "@/components/home-terminal";
 import { Logo } from "@/components/logo";
 import { getLatestVersion } from "@/lib/npm";
 
@@ -164,42 +165,7 @@ export default async function Page() {
           variants={variants}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <div className="bg-card border-border overflow-hidden rounded-xl border shadow-lg">
-            <div className="bg-muted/50 flex items-center gap-2 border-b px-4 py-3">
-              <div className="size-3 rounded-full bg-red-400" />
-              <div className="size-3 rounded-full bg-yellow-400" />
-              <div className="size-3 rounded-full bg-green-400" />
-              <span className="text-muted-foreground ml-2 font-mono text-xs">
-                terminal
-              </span>
-            </div>
-            <div className="p-4 font-mono text-sm">
-              <div className="text-muted-foreground mb-2">
-                <span className="text-primary">$</span> nocommit
-              </div>
-              <div className="text-muted-foreground/70 mb-4">
-                Generated commit message:
-              </div>
-              <div className="text-foreground mb-4">
-                feat: add user authentication with JWT tokens
-              </div>
-              <div className="text-muted-foreground/70 mb-2">
-                ? What would you like to do?
-              </div>
-              <div className="space-y-1">
-                <div>
-                  <span className="text-primary">❯</span>{" "}
-                  <span className="text-green-500">✓</span>{" "}
-                  <span className="text-foreground">Commit</span>
-                </div>
-                <div className="text-muted-foreground/70">{"  "}✎ Edit</div>
-                <div className="text-muted-foreground/70">
-                  {"  "}↻ Regenerate
-                </div>
-                <div className="text-muted-foreground/70">{"  "}✖ Cancel</div>
-              </div>
-            </div>
-          </div>
+          <HomeTerminal />
         </motion.div>
 
         {/* Features */}
