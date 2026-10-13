@@ -4,7 +4,6 @@ import { compileMDX } from "@content-collections/mdx";
 import { z } from "zod";
 
 import remarkGfm from "remark-gfm";
-import remarkEmoji from "remark-emoji";
 import remarkFlexibleToc from "remark-flexible-toc";
 
 import rehypeSlug from "rehype-slug";
@@ -37,7 +36,6 @@ const docs = defineCollection({
       const mdxOptions = {
         remarkPlugins: [
           remarkGfm,
-          remarkEmoji,
           [
             remarkFlexibleToc,
             {

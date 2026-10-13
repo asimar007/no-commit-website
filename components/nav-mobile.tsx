@@ -8,11 +8,10 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon, Menu11Icon } from "@hugeicons/core-free-icons";
 
 import { usePathname } from "next/navigation";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { AsideLink } from "@/components/aside-link";
 
-import { config } from "@/config";
+import { docsConfig } from "@/config/docs";
 
 import { cn } from "@/styles/utils";
 
@@ -32,7 +31,13 @@ export function NavbarMobileProvider({ children }: React.PropsWithChildren) {
     setIsOpen((prev) => !prev);
   }, []);
 
-  useHotkeys("escape", () => isOpen && setIsOpen(false));
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <NavbarMobileContext.Provider value={{ isOpen, toggle }}>
@@ -73,7 +78,7 @@ export function NavbarMobile() {
   );
 
   const getDefaultValue = (): Set<number> => {
-    const defaultValue = config.docs.contents.findIndex((content) =>
+    const defaultValue = docsConfig.contents.findIndex((content) =>
       content.list.some((item) => item.href === pathname),
     );
     return defaultValue === -1 ? new Set() : new Set([defaultValue]);
@@ -105,7 +110,7 @@ export function NavbarMobile() {
       >
         <MotionConfig transition={{ duration: 0.4, type: "spring", bounce: 0 }}>
           <div className="flex flex-col divide-y">
-            {config.docs.contents.map((content, index) => (
+            {docsConfig.contents.map((content, index) => (
               <div key={content.title} className="px-6 py-4">
                 <button
                   className="flex w-full items-center text-start hover:underline"

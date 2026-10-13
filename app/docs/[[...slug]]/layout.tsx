@@ -1,4 +1,4 @@
-import "~/styles/prose.css";
+import "@/styles/prose.css";
 
 import { NavbarMobileProvider } from "@/components/nav-mobile";
 

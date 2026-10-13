@@ -1,13 +1,3 @@
-export interface Content {
-  title: string;
-  href?: string;
-  list: {
-    title: string;
-    href: string;
-    isNew?: boolean;
-  }[];
-}
-
 export const docsConfig = {
   contents: [
     {

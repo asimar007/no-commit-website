@@ -19,26 +19,6 @@ export const components = {
       <Link href={props.href as Route} {...props} />
     );
   },
-  code: ({ className, ...props }: CodeBlockCommandProps) => {
-    const { __npm__: npm, __pnpm__: pnpm, __bun__: bun, __brew__: brew } = props;
-    if (typeof props.children === "string") {
-      <code className={className} {...props} />;
-    }
-
-    const isPackageManagerCommand = npm || pnpm || bun || brew;
-    if (isPackageManagerCommand) {
-      return (
-        <CodeBlockCommand
-          className={className}
-          __npm__={npm}
-          __pnpm__={pnpm}
-          __bun__={bun}
-          __brew__={brew}
-          {...props}
-        />
-      );
-    }
-
-    return <code className={className} {...props} />;
-  },
+  code: (props: CodeBlockCommandProps) =>
+    props.__npm__ ? <CodeBlockCommand {...props} /> : <code {...props} />,
 };

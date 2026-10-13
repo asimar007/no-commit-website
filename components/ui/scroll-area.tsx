@@ -74,4 +74,4 @@ function ScrollBar({
   );
 }
 
-export { ScrollArea, ScrollBar, ScrollViewport };
+export { ScrollArea, ScrollViewport };

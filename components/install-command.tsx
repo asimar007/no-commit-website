@@ -1,68 +1,16 @@
-"use client";
-
-import * as React from "react";
-
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
-
+import { CopyButton } from "@/components/copy-button";
 import { FigmaWrapper } from "@/components/figma-wrapper";
 
-import { cn } from "@/styles/utils";
-
 export function InstallCommand() {
-  const [copied, setCopied] = React.useState(false);
-
-  const command = "npm install -g nocommit";
-
-  const handleCopy = () => {
-    navigator.clipboard
-      .writeText(command)
-      .then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
-  };
-
   return (
     <FigmaWrapper>
-      <h1
-        className="text-muted-foreground/60 group relative inline-flex w-full cursor-pointer items-center p-2 pr-8 font-mono text-sm tracking-tight"
-        onClick={handleCopy}
-      >
+      <h1 className="text-muted-foreground/60 group relative inline-flex w-full items-center p-2 pr-8 font-mono text-sm tracking-tight">
         npm install -g&nbsp;
         <span className="text-secondary-foreground">nocommit</span>
-        <span
-          className={cn(
-            !copied && "opacity-0",
-            "absolute right-2 ml-4 inline-flex items-center transition-opacity group-hover:opacity-100",
-          )}
-        >
-          <div
-            className={cn(
-              "inset-0 transform transition-all duration-300",
-              copied ? "scale-0 opacity-0" : "scale-100 opacity-100",
-            )}
-          >
-            <HugeiconsIcon
-              className="text-muted-foreground/50 size-4"
-              icon={Copy01Icon}
-              strokeWidth={1.5}
-            />
-          </div>
-          <div
-            className={cn(
-              "absolute transform transition-all duration-300",
-              copied ? "scale-100 opacity-100" : "scale-0 opacity-0",
-            )}
-          >
-            <HugeiconsIcon
-              className="text-muted-foreground/50 size-4"
-              icon={Tick02Icon}
-              strokeWidth={1.5}
-            />
-          </div>
-        </span>
+        <CopyButton
+          content="npm install -g nocommit"
+          className="text-muted-foreground/50 absolute inset-0 cursor-pointer justify-end pr-2 opacity-0 transition-opacity group-hover:opacity-100 data-copied:opacity-100"
+        />
       </h1>
     </FigmaWrapper>
   );

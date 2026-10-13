@@ -2,25 +2,19 @@
 
 import * as React from "react";
 
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Copy01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
 
 import { cn } from "@/styles/utils";
-import { AnimatePresence } from "motion/react";
 
 export interface CopyButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   content: string;
-  delay?: number;
 }
 
-export function CopyButton({
-  className,
-  content,
-  delay = 3000,
-}: CopyButtonProps) {
+export function CopyButton({ className, content }: CopyButtonProps) {
   const [isCopied, setIsCopied] = React.useState(false);
 
   const handleCopy = React.useCallback(() => {
@@ -29,10 +23,10 @@ export function CopyButton({
       .writeText(content)
       .then(() => {
         setIsCopied(true);
-        setTimeout(() => setIsCopied(false), delay);
+        setTimeout(() => setIsCopied(false), 3000);
       })
       .catch(() => {});
-  }, [content, delay]);
+  }, [content]);
 
   const Icon = isCopied ? Tick02Icon : Copy01Icon;
 
@@ -42,6 +36,7 @@ export function CopyButton({
         "text-muted-foreground flex shrink-0 items-center justify-center transition-colors outline-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
+      data-copied={isCopied || undefined}
       onClick={handleCopy}
     >
       <AnimatePresence mode="popLayout">

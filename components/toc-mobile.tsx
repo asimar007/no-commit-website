@@ -10,16 +10,9 @@ import {
   TextAlignLeftIcon,
 } from "@hugeicons/core-free-icons";
 
-import { ScrollArea, ScrollViewport } from "@/components/ui/scroll-area";
-
 import { useOnClickOutside } from "@/hooks/use-on-click-outside";
 
-import {
-  ScrollProvider,
-  TOCItem,
-  useActiveAnchor,
-  useTOC,
-} from "@/components/toc";
+import { TOCList, useActiveAnchor, useTOC } from "@/components/toc";
 
 import { cn } from "@/styles/utils";
 
@@ -28,7 +21,6 @@ export function TOCMobile() {
   const active = useActiveAnchor();
 
   const outsideRef = React.useRef<HTMLDivElement>(null);
-  const containerRef = React.useRef<HTMLDivElement>(null);
 
   const [open, setOpen] = React.useState(false);
 
@@ -82,29 +74,7 @@ export function TOCMobile() {
                 className="overflow-hidden"
               >
                 <div className="border-t py-3">
-                  <ScrollArea>
-                    <ScrollProvider containerRef={containerRef}>
-                      <ScrollViewport
-                        ref={containerRef}
-                        className="no-scrollbar relative max-h-[50dvh] min-h-0"
-                      >
-                        <nav className="flex flex-col gap-1 border-l">
-                          {toc.map((item: TOCItem) => (
-                            <TOCItem
-                              key={item.url}
-                              href={item.url}
-                              className={cn(
-                                "text-muted-foreground hover:text-foreground data-active:border-primary data-active:text-foreground -ml-px border-l border-transparent py-1.5 pl-4 text-sm transition-colors",
-                                item.depth !== 2 && "pl-8",
-                              )}
-                            >
-                              {item.title}
-                            </TOCItem>
-                          ))}
-                        </nav>
-                      </ScrollViewport>
-                    </ScrollProvider>
-                  </ScrollArea>
+                  <TOCList className="no-scrollbar relative max-h-[50dvh] min-h-0" />
                 </div>
               </motion.div>
             )}

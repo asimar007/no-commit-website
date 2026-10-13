@@ -1,45 +1,45 @@
 import "@/styles/globals.css";
 
-import { callingCode, geistMono, geistSans } from "@/styles/fonts";
+import { callingCode, GeistMono, GeistSans } from "@/styles/fonts";
 
 import { cn } from "@/styles/utils";
 
-import { config } from "@/config";
+import { siteConfig } from "@/config/site";
 
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: {
-    template: `%s · ${config.site.title}`,
-    default: config.site.title,
+    template: `%s · ${siteConfig.title}`,
+    default: siteConfig.title,
   },
-  description: config.site.description,
-  creator: config.site.creator,
-  keywords: config.site.keywords,
-  authors: config.site.authors,
+  description: siteConfig.description,
+  creator: siteConfig.creator,
+  keywords: siteConfig.keywords,
+  authors: siteConfig.authors,
   openGraph: {
-    title: config.site.title,
-    siteName: config.site.title,
-    description: config.site.description,
-    url: config.site.url,
+    title: siteConfig.title,
+    siteName: siteConfig.title,
+    description: siteConfig.description,
+    url: siteConfig.url,
     type: "website",
     images: [
       {
-        url: config.site.ogImage,
+        url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: config.site.title,
+        alt: siteConfig.title,
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: config.site.title,
-    description: config.site.description,
-    site: config.site.url,
-    creator: config.site.creator,
-    images: [config.site.ogImage],
+    title: siteConfig.title,
+    description: siteConfig.description,
+    site: siteConfig.url,
+    creator: siteConfig.creator,
+    images: [siteConfig.ogImage],
   },
 };
 
@@ -57,8 +57,8 @@ export default function RootLayout({
       <body
         className={cn(
           callingCode.variable,
-          geistSans.variable,
-          geistMono.variable,
+          GeistSans.variable,
+          GeistMono.variable,
         )}
       >
         {children}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-export function useAnchorObserver(watch: string[], single: boolean): string[] {
+export function useAnchorObserver(watch: string[]): string[] {
   const [activeAnchor, setActiveAnchor] = React.useState<string[]>([]);
 
   React.useEffect(() => {
@@ -23,7 +23,7 @@ export function useAnchorObserver(watch: string[], single: boolean): string[] {
         if (visible.length > 0) setActiveAnchor(visible);
       },
       {
-        rootMargin: single ? "-80px 0% -70% 0%" : `-20px 0% -40% 0%`,
+        rootMargin: "-80px 0% -70% 0%",
         threshold: 1,
       },
     );
@@ -33,13 +33,9 @@ export function useAnchorObserver(watch: string[], single: boolean): string[] {
       if (!element) return;
       const top = element.scrollTop;
 
-      if (top <= 0 && single) setActiveAnchor(watch.slice(0, 1));
+      if (top <= 0) setActiveAnchor(watch.slice(0, 1));
       else if (top + element.clientHeight >= element.scrollHeight - 6) {
-        setActiveAnchor((active) => {
-          return active.length > 0 && !single
-            ? watch.slice(watch.indexOf(active[0]))
-            : watch.slice(-1);
-        });
+        setActiveAnchor(watch.slice(-1));
       }
     }
 
@@ -54,7 +50,7 @@ export function useAnchorObserver(watch: string[], single: boolean): string[] {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
     };
-  }, [single, watch]);
+  }, [watch]);
 
-  return single ? activeAnchor.slice(0, 1) : activeAnchor;
+  return activeAnchor.slice(0, 1);
 }

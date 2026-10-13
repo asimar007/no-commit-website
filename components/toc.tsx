@@ -4,10 +4,11 @@ import * as React from "react";
 
 import Link from "next/link";
 
-import scrollIntoView from "scroll-into-view-if-needed";
+import { ScrollArea, ScrollViewport } from "@/components/ui/scroll-area";
 
 import { useAnchorObserver } from "@/hooks/use-anchor-observer";
-import { useOnChange } from "@/hooks/use-on-change";
+
+import { cn } from "@/styles/utils";
 
 import type { Route } from "next";
 
@@ -17,55 +18,25 @@ export type TOCItem = {
   depth: number;
 };
 
-export type TableOfContents = TOCItem[];
-
 const ActiveAnchorContext = React.createContext<string[]>([]);
 
-const TOCContext = React.createContext<TableOfContents>([]);
-
-const ScrollContext = React.createContext<React.RefObject<HTMLElement | null>>({
-  current: null,
-});
+const TOCContext = React.createContext<TOCItem[]>([]);
 
 export function useActiveAnchor(): string | undefined {
   return React.useContext(ActiveAnchorContext).at(-1);
 }
 
-export function useActiveAnchors(): string[] {
-  return React.useContext(ActiveAnchorContext);
-}
-
-export function useTOC(): TableOfContents {
+export function useTOC(): TOCItem[] {
   return React.useContext(TOCContext);
-}
-
-export interface AnchorProviderProps {
-  toc: TableOfContents;
-  single?: boolean;
-  children?: React.ReactNode;
-}
-
-export interface ScrollProviderProps {
-  containerRef: React.RefObject<HTMLElement | null>;
-  children?: React.ReactNode;
-}
-
-export function ScrollProvider({
-  containerRef,
-  children,
-}: ScrollProviderProps) {
-  return (
-    <ScrollContext.Provider value={containerRef}>
-      {children}
-    </ScrollContext.Provider>
-  );
 }
 
 export function AnchorProvider({
   toc,
-  single = true,
   children,
-}: AnchorProviderProps) {
+}: {
+  toc: TOCItem[];
+  children?: React.ReactNode;
+}) {
   const headings = React.useMemo(
     () => toc.map((item) => item.url.slice(1)),
     [toc],
@@ -73,44 +44,38 @@ export function AnchorProvider({
 
   return (
     <TOCContext.Provider value={toc}>
-      <ActiveAnchorContext.Provider value={useAnchorObserver(headings, single)}>
+      <ActiveAnchorContext.Provider value={useAnchorObserver(headings)}>
         {children}
       </ActiveAnchorContext.Provider>
     </TOCContext.Provider>
   );
 }
 
-export interface TOCItemProps
-  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> {
+function TOCItem({
+  href,
+  containerRef,
+  ...props
+}: Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
-  onActiveChange?: (v: boolean) => void;
-}
-
-export function TOCItem({ href, onActiveChange, ...props }: TOCItemProps) {
+  containerRef: React.RefObject<HTMLDivElement | null>;
+}) {
   const anchorRef = React.useRef<HTMLAnchorElement | null>(null);
 
-  const containerRef = React.useContext(ScrollContext);
+  const isActive = React.useContext(ActiveAnchorContext).includes(
+    href.slice(1),
+  );
 
-  const anchors = useActiveAnchors();
-
-  const isActive = anchors.includes(href.slice(1));
-
-  useOnChange(isActive, (v) => {
+  React.useEffect(() => {
     const element = anchorRef.current;
-    if (!element) return;
+    const container = containerRef.current;
+    if (!isActive || !element || !container) return;
 
-    if (v && containerRef.current) {
-      scrollIntoView(element, {
-        behavior: "smooth",
-        block: "center",
-        inline: "center",
-        scrollMode: "always",
-        boundary: containerRef.current,
-      });
-    }
-
-    onActiveChange?.(v);
-  });
+    container.scrollTo({
+      top:
+        element.offsetTop - (container.clientHeight - element.clientHeight) / 2,
+      behavior: "smooth",
+    });
+  }, [isActive, containerRef]);
 
   return (
     <Link
@@ -118,8 +83,33 @@ export function TOCItem({ href, onActiveChange, ...props }: TOCItemProps) {
       data-active={isActive || undefined}
       href={href as Route}
       {...props}
-    >
-      {props.children}
-    </Link>
+    />
+  );
+}
+
+export function TOCList({ className }: { className?: string }) {
+  const toc = useTOC();
+  const containerRef = React.useRef<HTMLDivElement>(null);
+
+  return (
+    <ScrollArea>
+      <ScrollViewport ref={containerRef} className={className}>
+        <nav className="flex flex-col gap-1 border-l">
+          {toc.map((item) => (
+            <TOCItem
+              key={item.url}
+              href={item.url}
+              containerRef={containerRef}
+              className={cn(
+                "text-muted-foreground hover:text-foreground data-active:border-primary data-active:text-foreground -ml-px border-l border-transparent py-1.5 pl-4 text-sm transition-colors",
+                item.depth !== 2 && "pl-8",
+              )}
+            >
+              {item.title}
+            </TOCItem>
+          ))}
+        </nav>
+      </ScrollViewport>
+    </ScrollArea>
   );
 }

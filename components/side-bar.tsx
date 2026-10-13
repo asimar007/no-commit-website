@@ -9,15 +9,15 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 
-import { AsideLink } from "~/components/aside-link";
+import { AsideLink } from "@/components/aside-link";
 
-import { config } from "~/config";
+import { docsConfig } from "@/config/docs";
 
 export function Sidebar() {
   const pathname = usePathname();
 
   const getDefaultValue = React.useCallback(() => {
-    const defaultValue = config.docs.contents.findIndex((content) =>
+    const defaultValue = docsConfig.contents.findIndex((content) =>
       content.list.some((item) => item.href === pathname),
     );
     return defaultValue === -1 ? 0 : defaultValue;
@@ -31,7 +31,7 @@ export function Sidebar() {
     <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r py-6 md:block lg:w-72">
       <MotionConfig transition={{ duration: 0.3, type: "spring", bounce: 0 }}>
         <nav className="flex flex-col gap-1 px-4">
-          {config.docs.contents.map((content, index) => (
+          {docsConfig.contents.map((content, index) => (
             <div key={content.title} className="mb-2">
               <button
                 className="text-foreground hover:text-primary flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors"

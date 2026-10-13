@@ -3,8 +3,8 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { GithubIcon } from "@hugeicons/core-free-icons";
 
-import { NavbarMobile, NavbarMobileButton } from "~/components/nav-mobile";
-import { Logo } from "~/components/logo";
+import { NavbarMobile, NavbarMobileButton } from "@/components/nav-mobile";
+import { Logo } from "@/components/logo";
 
 export function Navbar() {
   return (

@@ -15,6 +15,14 @@ interface PageProps {
   params: Promise<{ slug?: string[] }>;
 }
 
+function getDoc(slug?: string[]) {
+  const doc = allDocs.find(
+    (doc) => JSON.stringify(doc.slugs) === JSON.stringify(slug),
+  );
+  if (!doc) notFound();
+  return doc;
+}
+
 export async function generateStaticParams() {
   return allDocs.map((doc) => ({
     slug: doc.slugs,
@@ -24,14 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
 
-  if (!slug) return notFound();
-
-  const doc = allDocs.find(
-    (doc) =>
-      doc.slugs.length === slug.length &&
-      doc.slugs.every((value, index) => value === slug[index]),
-  );
-  if (!doc) return notFound();
+  const doc = getDoc(slug);
 
   return {
     title: doc.title,
@@ -42,14 +43,7 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function Page({ params }: PageProps) {
   const { slug } = await params;
 
-  if (!slug) return notFound();
-
-  const doc = allDocs.find(
-    (doc) =>
-      doc.slugs.length === slug.length &&
-      doc.slugs.every((value, index) => value === slug[index]),
-  );
-  if (!doc) return notFound();
+  const doc = getDoc(slug);
 
   return (
     <AnchorProvider toc={doc.toc}>
