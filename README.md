@@ -1,6 +1,6 @@
 # No Commit - Website
 
-The official documentation and landing page for **[No Commit](https://nocommit.asimsk.site)** - A CLI tool that generates meaningful commit messages using AI.
+The official documentation and landing page for **[No Commit](https://nocommit.asimx.site)** - A CLI tool that generates meaningful commit messages using AI.
 
 ![No Commit Banner](/public/og.png)
 

@@ -4,7 +4,7 @@ export const siteConfig = {
     "A CLI that writes your git commit messages for you with AI using GEMINI. Never write a commit message again.",
   creator: "@Asim",
 
-  url: "https://nocommit.asimsk.site",
+  url: "https://nocommit.asimx.site",
   keywords: [
     "commit",
     "message",
@@ -21,5 +21,5 @@ export const siteConfig = {
       url: "https://github.com/asimar007",
     },
   ],
-  ogImage: "https://nocommit.asimsk.site/og.png",
+  ogImage: "https://nocommit.asimx.site/og.png",
 };
