@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   creator: siteConfig.creator,
   keywords: siteConfig.keywords,
   authors: siteConfig.authors,
+  verification: {
+    google: "wS38Q2FRylTJj1_vZiYypshksOWTdqHBHAn42tU0-K4",
+  },
   openGraph: {
     title: siteConfig.title,
     siteName: siteConfig.title,

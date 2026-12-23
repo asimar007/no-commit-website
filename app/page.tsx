@@ -209,7 +209,7 @@ export default async function Page() {
           <p>
             Built by{" "}
             <Link
-              href="https://asimsk.site"
+              href="https://asimx.site"
               className="hover:text-foreground underline underline-offset-4 transition-colors"
             >
               Asim Sk
